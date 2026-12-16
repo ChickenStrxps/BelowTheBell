@@ -1,0 +1,12 @@
+{
+  "name": "BelowTheBell",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Game": {
+        "$path": "src"
+      }
+    }
+  }
+}

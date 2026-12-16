@@ -1,0 +1,28 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install verified binaries
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://github.com/rojo-rbx/rojo/releases/download/v7.6.1/rojo-7.6.1-linux-x86_64.zip -o rojo.zip
+          curl -fsSL https://github.com/lune-org/lune/releases/download/v0.10.5/lune-0.10.5-linux-x86_64.zip -o lune.zip
+          echo "a9542a713036897fdbd0173e7a105ea409658333133c949025fcb6f1a7ca909d  rojo.zip" | sha256sum -c -
+          echo "1fb5dee6a1afa1d300092805c6e660fe06144d29dd68c45cf6956f040667f791  lune.zip" | sha256sum -c -
+          unzip -q rojo.zip rojo
+          unzip -q lune.zip lune
+          chmod +x rojo lune
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: lune run tests/run.luau
+      - run: rojo build default.project.json -o game.rbxlx
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: place
+          path: game.rbxlx

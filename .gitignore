@@ -1,0 +1,7 @@
+*.rbxl*
+*.rbxm*
+.hillclimb.md
+.env*
+sourcemap.json
+.DS_Store
+work/
